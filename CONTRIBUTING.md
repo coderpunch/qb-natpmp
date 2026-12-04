@@ -126,7 +126,7 @@ repository secret.
 - The GitHub Actions in `.github/workflows/`. Each action has a commit SHA
   and a version comment.
 
-Renovate proposes a new version only after it is 3 days old. For images,
+Renovate proposes a new version only after it is 1 day old. For images,
 this rule applies only if the registry gives a timestamp. Docker Hub gives
 tag timestamps to anonymous clients only for the first 1000 tags.
 `library/python` has more than 4000 tags. Thus, a rule that needs a
@@ -155,7 +155,7 @@ Four places name the Python minor version, `3.15`:
 
 A new Python minor version comes as one "Python version" pull request for
 these four places. This pull request waits for a person. Renovate applies
-the 3-day age to each file separately. Thus, the pull request can open with
+the 1-day age to each file separately. Thus, the pull request can open with
 only some of the files. A test fails until all four places name the
 same version. Merge the pull request after the `Test` workflow passes. The
 next Monday lock refresh recompiles `requirements.lock` on the new Python.
@@ -165,7 +165,7 @@ hand.
 Renovate gets vulnerability data from OSV (`osvVulnerabilityAlerts`) and from
 the GitHub Dependabot alerts. If a package in `requirements.lock` has a known
 vulnerability, Renovate opens a fix pull request at its next run. This pull
-request has the label `security`. It does not wait for the 3-day age. The
+request has the label `security`. It does not wait for the 1-day age. The
 automerge rules in the table also apply to it.
 
 ## Conventions

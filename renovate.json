@@ -6,7 +6,7 @@
     "helpers:pinGitHubActionDigests"
   ],
   "commitMessagePrefix": "chore(deps):",
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "1 day",
   "platformAutomerge": false,
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
@@ -41,12 +41,12 @@
       "automerge": true
     },
     {
-      "description": "Lock file maintenance has no release timestamp, so the 3-day minimumReleaseAge would hold it forever. pip-compile cannot apply an age itself: the weekly refresh takes the newest releases",
+      "description": "Lock file maintenance has no release timestamp, so the 1-day minimumReleaseAge would hold it forever. pip-compile cannot apply an age itself: the weekly refresh takes the newest releases",
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAge": null
     },
     {
-      "description": "Docker Hub serves tag timestamps to anonymous clients only for the first 1000 tags. library/python has 4000+, so Renovate falls back to the registry tag list, which has no timestamps, and under the default timestamp-required every python digest update would wait forever. Apply the 3-day age only when a timestamp exists (renovatebot/renovate#46925)",
+      "description": "Docker Hub serves tag timestamps to anonymous clients only for the first 1000 tags. library/python has 4000+, so Renovate falls back to the registry tag list, which has no timestamps, and under the default timestamp-required every python digest update would wait forever. Apply the 1-day age only when a timestamp exists (renovatebot/renovate#46925)",
       "matchDatasources": ["docker"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
@@ -63,7 +63,7 @@
       "automerge": false
     },
     {
-      "description": "A Python minor moves both FROM tags, the setup-python python-version in CI and the requirements.lock header in one PR, which waits for a person. groupSingleUpdates keeps the 'Python version' title while the PR has only some of the files (each part waits for its own 3-day release age). Placed after the 'GitHub Actions' rule so this groupName wins; digest updates of the current tag stay separate and automerge",
+      "description": "A Python minor moves both FROM tags, the setup-python python-version in CI and the requirements.lock header in one PR, which waits for a person. groupSingleUpdates keeps the 'Python version' title while the PR has only some of the files (each part waits for its own 1-day release age). Placed after the 'GitHub Actions' rule so this groupName wins; digest updates of the current tag stay separate and automerge",
       "matchDepNames": ["python"],
       "matchUpdateTypes": ["minor"],
       "groupName": "Python version",
