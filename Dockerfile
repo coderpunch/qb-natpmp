@@ -1,5 +1,5 @@
 # temp stage
-FROM python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS builder
+FROM python:3.15-slim-trixie@sha256:edf7a1601bb0a16398470e692a3461bd80d83507b1ca2b7a2715382d867478b4 AS builder
 
 # avoid stuck build due to user prompt
 ARG DEBIAN_FRONTEND=noninteractive
@@ -20,7 +20,7 @@ RUN pip3 install --no-cache-dir --require-hashes -r requirements.lock
 
 
 ##############################################################################################
-FROM python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS runtime
+FROM python:3.15-slim-trixie@sha256:edf7a1601bb0a16398470e692a3461bd80d83507b1ca2b7a2715382d867478b4 AS runtime
 
 RUN apt-get update && apt-get upgrade -y && apt-get install -y gosu && apt-get clean
 
